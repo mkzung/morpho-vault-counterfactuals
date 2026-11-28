@@ -1,18 +1,18 @@
 # Vault risk brief: `0xBEEF...64CB`
 
 - **Block:** n/a (Blue API response is not block-pinned)
-- **Total assets:** 59.02M USDC (`59,019,166,876,955` USDC units)
+- **Total assets:** 57.60M USDC (`57,601,731,379,064` USDC units)
 - **Markets:** 10
-- **Borrowers analyzed:** 1,000 (largest by debt; API max 1000/query), covering 99.9% of the 370.78M USDC of open debt in the markets this vault lends into.
+- **Borrowers analyzed:** 1,000 (largest by debt; API max 1000/query), covering 99.9% of the 369.99M USDC of open debt in the markets this vault lends into.
   Borrower positions are *market-wide*: a MetaMorpho vault supplies into shared Morpho Blue markets, so these are all borrowers of those markets, not only debt funded by this vault. That is why market debt can exceed the vault's own assets.
-- **HHI (depositor concentration):** `0.228` (top-1 = 45.0%)
+- **HHI (depositor concentration):** `0.218` (top-1 = 43.7%)
 
 ## Headline counterfactual risk
 
 | Detector | Metric | Unit |
 |---|---:|---|
 | `OracleFreezeReplay` | `0.000` | fraction_bad_debt |
-| `CollateralCascade` | `0.196` | fraction_liquidatable_debt |
+| `CollateralCascade` | `0.216` | fraction_liquidatable_debt |
 | `DepositorExitShock` | `0.000` | fraction_rationed |
 | `UtilizationInversion` | `0.000` | fraction_markets_above_target |
 | `LiquidationLatency` | `0.000` | fraction_unprofitable_to_liquidate |
@@ -31,12 +31,12 @@ If the oracle freezes while collateral drifts -10%, 0.0% of outstanding debt (1 
   "drift_pct": -0.1,
   "bad_debt_lif": 0.05,
   "bad_debt_frontier_ltv": 0.9523809523809523,
-  "bad_debt_assets": 26364168298,
-  "total_debt_assets": 370515719311261,
+  "bad_debt_assets": 26366803529,
+  "total_debt_assets": 369724440070141,
   "bad_debt_positions": 1,
   "per_market": {
     "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5": {
-      "bad_debt_assets": 26364168298,
+      "bad_debt_assets": 26366803529,
       "count": 1
     }
   }
@@ -47,55 +47,55 @@ If the oracle freezes while collateral drifts -10%, 0.0% of outstanding debt (1 
 
 ### CollateralCascade
 
-At a -20% collateral shock, 19.6% of debt becomes liquidatable; liquidity gap (debt minus idle supply) is 28,614,212,993,296 loan-asset units across affected markets.
+At a -20% collateral shock, 21.6% of debt becomes liquidatable; liquidity gap (debt minus idle supply) is 35,725,245,220,394 loan-asset units across affected markets.
 
 <details><summary>Evidence</summary>
 
 ```json
 {
   "shock_pct": -0.2,
-  "liquidatable_debt_assets": 72640907005949,
-  "total_debt_assets": 370515719311261,
-  "liquidity_gap": 28614212993296,
+  "liquidatable_debt_assets": 80012672525992,
+  "total_debt_assets": 369724440070141,
+  "liquidity_gap": 35725245220394,
   "per_market": {
     "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe": {
-      "liquidatable_debt": 21972642619726,
-      "available_liquidity": 4827353258362,
-      "liquidity_gap": 17145289361364
+      "liquidatable_debt": 22102436447965,
+      "available_liquidity": 4386202675532,
+      "liquidity_gap": 17716233772433
     },
     "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5": {
-      "liquidatable_debt": 8891158914533,
-      "available_liquidity": 2401426035264,
-      "liquidity_gap": 6489732879269
+      "liquidatable_debt": 8892047630551,
+      "available_liquidity": 2180620448540,
+      "liquidity_gap": 6711427182011
     },
     "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": {
-      "liquidatable_debt": 24136512145657,
-      "available_liquidity": 22309293252490,
-      "liquidity_gap": 1827218893167
+      "liquidatable_debt": 28197957011715,
+      "available_liquidity": 20220805518706,
+      "liquidity_gap": 7977151493009
     },
     "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8": {
-      "liquidatable_debt": 4923555044575,
-      "available_liquidity": 1867860320091,
-      "liquidity_gap": 3055694724484
+      "liquidatable_debt": 4924033761735,
+      "available_liquidity": 1693090039319,
+      "liquidity_gap": 3230943722416
     },
     "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": {
-      "liquidatable_debt": 11193858958064,
-      "available_liquidity": 38682266314516,
+      "liquidatable_debt": 12717996324900,
+      "available_liquidity": 34956073932533,
+      "liquidity_gap": 0
+    },
+    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": {
+      "liquidatable_debt": 1178247270415,
+      "available_liquidity": 1532392947270,
       "liquidity_gap": 0
     },
     "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1": {
-      "liquidatable_debt": 340289616100,
-      "available_liquidity": 244012481088,
-      "liquidity_gap": 96277135012
-    },
-    "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd": {
-      "liquidatable_debt": 339211160716,
-      "available_liquidity": 1661440465487,
-      "liquidity_gap": 0
+      "liquidatable_debt": 340323156443,
+      "available_liquidity": 250834105918,
+      "liquidity_gap": 89489050525
     },
     "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": {
-      "liquidatable_debt": 843678546578,
-      "available_liquidity": 5746766337085,
+      "liquidatable_debt": 1659630922268,
+      "available_liquidity": 4745694908047,
       "liquidity_gap": 0
     }
   }
@@ -106,17 +106,17 @@ At a -20% collateral shock, 19.6% of debt becomes liquidatable; liquidity gap (d
 
 ### DepositorExitShock
 
-If top-1 depositor(s) exit, demand is 26,565,439,405,474 vs idle supply 79,236,554,634,706 -> 0.0% would be queue-rationed until borrowers repay.
+If top-1 depositor(s) exit, demand is 25,147,846,398,521 vs idle supply 71,189,387,907,727 -> 0.0% would be queue-rationed until borrowers repay.
 
 <details><summary>Evidence</summary>
 
 ```json
 {
   "top_n": 1,
-  "exit_demand_loan_assets": 26565439405474,
-  "idle_supply_loan_assets": 79236554634706,
+  "exit_demand_loan_assets": 25147846398521,
+  "idle_supply_loan_assets": 71189387907727,
   "rationing_gap": 0,
-  "hhi": 0.22849905014902058
+  "hhi": 0.21778638125905178
 }
 ```
 
@@ -153,7 +153,7 @@ At 30 gwei and ETH $3500, liquidation cost is ~$36.75; 0.0% of debt sits in 0 po
   "cost_per_liquidation_usd": 36.75,
   "unprofitable_positions": 0,
   "unprofitable_debt_assets": 0,
-  "total_debt_assets": 370515719311261
+  "total_debt_assets": 369724440070141
 }
 ```
 
@@ -161,17 +161,17 @@ At 30 gwei and ETH $3500, liquidation cost is ~$36.75; 0.0% of debt sits in 0 po
 
 ### LTVDistributionStress
 
-0.0% of outstanding debt sits within 5 percentage points of LLTV. Top-5% LTV avg: 77.09%. A small adverse oracle move would push this debt into liquidation.
+0.0% of outstanding debt sits within 5 percentage points of LLTV. Top-5% LTV avg: 78.61%. A small adverse oracle move would push this debt into liquidation.
 
 <details><summary>Evidence</summary>
 
 ```json
 {
-  "top_5pct_ltv_avg": 0.7709346082325313,
-  "median_ltv": 0.561933387519995,
+  "top_5pct_ltv_avg": 0.7860950291560274,
+  "median_ltv": 0.5726480322628491,
   "n_positions": 1000,
-  "near_lltv_debt": 26364168298,
-  "total_debt_assets": 370515719311261
+  "near_lltv_debt": 77963095491,
+  "total_debt_assets": 369724440070141
 }
 ```
 
