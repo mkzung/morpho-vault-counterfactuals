@@ -17,7 +17,6 @@ six-detector + reproducible-replay shape, applied to a new domain):
 References:
   - Morpho Blue whitepaper (LLTV, liquidation incentive multiplier)
   - MetaMorpho v1.1 documentation (supply cap, reallocation queue)
-  - @morpho-org/vault-risk-sdk (concentration HHI definition)
 """
 
 from __future__ import annotations

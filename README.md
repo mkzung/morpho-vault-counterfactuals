@@ -31,7 +31,7 @@ This is curator-side counterfactual reasoning, the kind of question a Morpho cur
 
 **Does not:**
 - Submit transactions. This is a read-only analytical layer.
-- Replace the official [`@morpho-org/vault-risk-sdk`](https://github.com/morpho-org/vault-risk-sdk) - that SDK measures *current* risk; this framework measures *counterfactual* risk under one specific adverse hypothesis.
+- Replace the official [`@morpho-org/blue-sdk`](https://github.com/morpho-org/sdks) - that SDK models the *current* state of markets and vaults; this framework measures *counterfactual* risk under one specific adverse hypothesis.
 - Provide good/bad labels. Risk is reported as fractional bad-debt or fractional impairment; curators set the threshold for their book.
 
 ## The six detectors
@@ -161,7 +161,7 @@ notebooks/         # Jupyter walkthroughs of the core logic.
 
 - [Morpho Blue whitepaper](https://github.com/morpho-org/morpho-blue) - the trust-minimized lending primitive itself; LLTV semantics, oracle conventions, liquidation incentive multiplier.
 - [MetaMorpho v1.1 docs](https://github.com/morpho-org/metamorpho-v1.1) - vault layer; supply cap mechanics, withdraw queue, reallocation flow.
-- [`@morpho-org/vault-risk-sdk`](https://github.com/morpho-org/vault-risk-sdk) - official TS SDK measuring *current* risk; this framework is the *counterfactual* complement.
+- [`@morpho-org/blue-sdk`](https://github.com/morpho-org/sdks) - official TS SDK modelling the *current* state of markets and vaults; this framework is the *counterfactual* complement.
 - [Re7 Labs research](https://re7labs.xyz/) - curator perspective on lending/restaking vault parameter selection.
 - [Block Analitica](https://github.com/blockanalitica) and [Risk DAO](https://github.com/Risk-DAO) - adjacent public risk tooling, useful frame of reference.
 

@@ -122,8 +122,8 @@ Audit-driven release. ~40 findings fixed across math correctness, CLI ergonomics
 
 ### Background
 This repo was built as a curator-side counterfactual complement to the official
-[`@morpho-org/vault-risk-sdk`](https://github.com/morpho-org/vault-risk-sdk)
-(TypeScript, measures current risk). The six-detector + reproducible-replay
+[`@morpho-org/blue-sdk`](https://github.com/morpho-org/sdks)
+(TypeScript, models current market and vault state). The six-detector + reproducible-replay
 shape is borrowed from the author's earlier [Inca Challenge #492](https://github.com/mkzung/ethbtc-suspicious-patterns)
 forensic framework on ETH/BTC microstructure, and re-applied to the Morpho
 MetaMorpho protocol domain.

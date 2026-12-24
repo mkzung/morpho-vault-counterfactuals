@@ -26,4 +26,4 @@ abstract: >-
   collateral cascade, top-depositor exit shock, utilization inversion,
   liquidation latency, and LTV distribution stress. Designed as the
   curator-side counterfactual complement to the official
-  @morpho-org/vault-risk-sdk (which measures current risk).
+  @morpho-org/blue-sdk (which models current market and vault state).
