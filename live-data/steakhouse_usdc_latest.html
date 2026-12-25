@@ -47,24 +47,24 @@
 <body>
 
 <h1>Vault risk brief: <code>0xBEEF...64CB</code></h1>
-<div class="sub">Generated 2026-12-24 13:54 UTC | block <code>n/a (not block-pinned)</code> | 10 markets | 1000 borrowers analyzed (100.0% of market debt)</div>
+<div class="sub">Generated 2026-12-25 13:48 UTC | block <code>n/a (not block-pinned)</code> | 10 markets | 1000 borrowers analyzed (100.0% of market debt)</div>
 
 <div class="meta">
-  <div class="meta-card"><div class="meta-label">Total assets</div><div class="meta-value">52.68M USDC</div></div>
-  <div class="meta-card"><div class="meta-label">HHI</div><div class="meta-value">0.198</div></div>
-  <div class="meta-card"><div class="meta-label">Top-1 share</div><div class="meta-value">41.3%</div></div>
+  <div class="meta-card"><div class="meta-label">Total assets</div><div class="meta-value">53.21M USDC</div></div>
+  <div class="meta-card"><div class="meta-label">HHI</div><div class="meta-value">0.195</div></div>
+  <div class="meta-card"><div class="meta-label">Top-1 share</div><div class="meta-value">40.9%</div></div>
   <div class="meta-card"><div class="meta-label">Markets</div><div class="meta-value">10</div></div>
 </div>
 <div class="sub" style="margin-top:-14px">Supply / borrow figures below are <b>market-wide</b>: a MetaMorpho vault supplies into shared Morpho Blue markets, so borrower positions span all users of those markets, not only debt funded by this vault (which is why market debt can exceed the vault's own assets).</div>
 
 <h2>Counterfactual risk dashboard</h2>
 <div class="grid">
-<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">OracleFreezeReplay <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">1.7%</div><div class="det-unit">fraction_bad_debt</div><div class="det-interp">If the oracle freezes while collateral drifts -10%, 1.7% of outstanding debt (3 positions) crosses the bad-debt frontier - LTV &gt; 0.952 at LIF 5% - meaning seized collateral could not cover debt-plus-incentive even once the oracle updates.</div></div>
-<div class="det-card" style="border-left-color:#eab308"><div class="det-name">CollateralCascade <span class="badge" style="background:#eab308">WATCH</span></div><div class="det-metric" style="color:#eab308">5.1%</div><div class="det-unit">fraction_liquidatable_debt</div><div class="det-interp">At a -20% collateral shock, 5.1% of debt becomes liquidatable; liquidity gap (debt minus idle supply) is 10,992,731,108,128 loan-asset units across affected markets.</div></div>
-<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">DepositorExitShock <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">0.0%</div><div class="det-unit">fraction_rationed</div><div class="det-interp">If top-1 depositor(s) exit, demand is 21,751,131,031,560 vs idle supply 50,502,873,084,597 -&gt; 0.0% would be queue-rationed until borrowers repay.</div></div>
-<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">UtilizationInversion <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">0.0%</div><div class="det-unit">fraction_markets_above_target</div><div class="det-interp">0 / 10 markets are above the 92% utilization band - IRM curves enter the steep regime; depositor withdrawal pressure compounds.</div></div>
+<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">OracleFreezeReplay <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">1.8%</div><div class="det-unit">fraction_bad_debt</div><div class="det-interp">If the oracle freezes while collateral drifts -10%, 1.8% of outstanding debt (3 positions) crosses the bad-debt frontier - LTV &gt; 0.952 at LIF 5% - meaning seized collateral could not cover debt-plus-incentive even once the oracle updates.</div></div>
+<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">CollateralCascade <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">4.1%</div><div class="det-unit">fraction_liquidatable_debt</div><div class="det-interp">At a -20% collateral shock, 4.1% of debt becomes liquidatable; liquidity gap (debt minus idle supply) is 12,570,243,091,584 loan-asset units across affected markets.</div></div>
+<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">DepositorExitShock <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">0.0%</div><div class="det-unit">fraction_rationed</div><div class="det-interp">If top-1 depositor(s) exit, demand is 21,753,204,806,065 vs idle supply 29,253,090,627,260 -&gt; 0.0% would be queue-rationed until borrowers repay.</div></div>
+<div class="det-card" style="border-left-color:#dc2626"><div class="det-name">UtilizationInversion <span class="badge" style="background:#dc2626">CRITICAL</span></div><div class="det-metric" style="color:#dc2626">100.0%</div><div class="det-unit">fraction_markets_above_target</div><div class="det-interp">10 / 10 markets are above the 92% utilization band - IRM curves enter the steep regime; depositor withdrawal pressure compounds.</div></div>
 <div class="det-card" style="border-left-color:#16a34a"><div class="det-name">LiquidationLatency <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">0.0%</div><div class="det-unit">fraction_unprofitable_to_liquidate</div><div class="det-interp">At 30 gwei and ETH $3500, liquidation cost is ~$36.75; 0.0% of debt sits in 0 positions where liquidator profit (debt × 5%) is below cost - these accrue bad-debt risk during oracle-shock windows.</div></div>
-<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">LTVDistributionStress <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">1.7%</div><div class="det-unit">fraction_debt_within_5pp_of_lltv</div><div class="det-interp">1.7% of outstanding debt sits within 5 percentage points of LLTV. Top-5% LTV avg: 71.90%. A small adverse oracle move would push this debt into liquidation.</div></div>
+<div class="det-card" style="border-left-color:#16a34a"><div class="det-name">LTVDistributionStress <span class="badge" style="background:#16a34a">OK</span></div><div class="det-metric" style="color:#16a34a">1.8%</div><div class="det-unit">fraction_debt_within_5pp_of_lltv</div><div class="det-interp">1.8% of outstanding debt sits within 5 percentage points of LLTV. Top-5% LTV avg: 71.19%. A small adverse oracle move would push this debt into liquidation.</div></div>
 </div>
 
 <h2>Sensitivity sweeps</h2>
@@ -82,22 +82,22 @@
 <th style="text-align:right">Utilization</th><th style="text-align:right">LLTV</th><th style="text-align:right">Supply cap</th>
 </tr></thead>
 <tbody>
-<tr><td><code>0xb323495f7e41...</code></td><td style='text-align:right'>27.84M USDC</td><td style='text-align:right'>25.06M USDC</td><td style='text-align:right'>90.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
-<tr><td><code>0xc498f4bfdda9...</code></td><td style='text-align:right'>13.36M USDC</td><td style='text-align:right'>11.71M USDC</td><td style='text-align:right'>87.7%</td><td style='text-align:right'>92%</td><td style='text-align:right'>25.00M USDC</td></tr>
-<tr><td><code>0x94b823e6bd8e...</code></td><td style='text-align:right'>13.91M USDC</td><td style='text-align:right'>12.52M USDC</td><td style='text-align:right'>90.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
-<tr><td><code>0xbc99de6a8890...</code></td><td style='text-align:right'>7.93M USDC</td><td style='text-align:right'>7.06M USDC</td><td style='text-align:right'>89.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>1.00B USDC</td></tr>
-<tr><td><code>0x85252bb8485c...</code></td><td style='text-align:right'>7.29M USDC</td><td style='text-align:right'>6.54M USDC</td><td style='text-align:right'>89.8%</td><td style='text-align:right'>86%</td><td style='text-align:right'>100.00M USDC</td></tr>
-<tr><td><code>0x09dc9e7eb5d8...</code></td><td style='text-align:right'>237.36K USDC</td><td style='text-align:right'>213.60K USDC</td><td style='text-align:right'>90.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
-<tr><td><code>0x34377fc4f617...</code></td><td style='text-align:right'>10.10K USDC</td><td style='text-align:right'>9.15K USDC</td><td style='text-align:right'>90.6%</td><td style='text-align:right'>77%</td><td style='text-align:right'>20.00M USDC</td></tr>
-<tr><td><code>0x3a85e6197511...</code></td><td style='text-align:right'>83.23M USDC</td><td style='text-align:right'>74.91M USDC</td><td style='text-align:right'>90.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
-<tr><td><code>0x7e585a933ffe...</code></td><td style='text-align:right'>59.79M USDC</td><td style='text-align:right'>53.84M USDC</td><td style='text-align:right'>90.0%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
-<tr><td><code>0x64d65c9a2d91...</code></td><td style='text-align:right'>253.00M USDC</td><td style='text-align:right'>224.22M USDC</td><td style='text-align:right'>88.6%</td><td style='text-align:right'>86%</td><td style='text-align:right'>1.00B USDC</td></tr>
+<tr><td><code>0x64d65c9a2d91...</code></td><td style='text-align:right'>241.99M USDC</td><td style='text-align:right'>225.83M USDC</td><td style='text-align:right' class="hot">93.3%</td><td style='text-align:right'>86%</td><td style='text-align:right'>1.00B USDC</td></tr>
+<tr><td><code>0xc498f4bfdda9...</code></td><td style='text-align:right'>12.59M USDC</td><td style='text-align:right'>11.72M USDC</td><td style='text-align:right' class="hot">93.1%</td><td style='text-align:right'>92%</td><td style='text-align:right'>25.00M USDC</td></tr>
+<tr><td><code>0xbc99de6a8890...</code></td><td style='text-align:right'>7.91M USDC</td><td style='text-align:right'>7.38M USDC</td><td style='text-align:right' class="hot">93.4%</td><td style='text-align:right'>86%</td><td style='text-align:right'>1.00B USDC</td></tr>
+<tr><td><code>0x09dc9e7eb5d8...</code></td><td style='text-align:right'>228.87K USDC</td><td style='text-align:right'>213.63K USDC</td><td style='text-align:right' class="hot">93.3%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
+<tr><td><code>0x34377fc4f617...</code></td><td style='text-align:right'>9.72K USDC</td><td style='text-align:right'>9.15K USDC</td><td style='text-align:right' class="hot">94.1%</td><td style='text-align:right'>77%</td><td style='text-align:right'>20.00M USDC</td></tr>
+<tr><td><code>0xb323495f7e41...</code></td><td style='text-align:right'>26.94M USDC</td><td style='text-align:right'>25.16M USDC</td><td style='text-align:right' class="hot">93.4%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
+<tr><td><code>0x94b823e6bd8e...</code></td><td style='text-align:right'>13.33M USDC</td><td style='text-align:right'>12.45M USDC</td><td style='text-align:right' class="hot">93.4%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
+<tr><td><code>0x85252bb8485c...</code></td><td style='text-align:right'>27.36M USDC</td><td style='text-align:right'>25.51M USDC</td><td style='text-align:right' class="hot">93.2%</td><td style='text-align:right'>86%</td><td style='text-align:right'>100.00M USDC</td></tr>
+<tr><td><code>0x3a85e6197511...</code></td><td style='text-align:right'>80.97M USDC</td><td style='text-align:right'>75.59M USDC</td><td style='text-align:right' class="hot">93.4%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
+<tr><td><code>0x7e585a933ffe...</code></td><td style='text-align:right'>27.21M USDC</td><td style='text-align:right'>25.42M USDC</td><td style='text-align:right' class="hot">93.4%</td><td style='text-align:right'>86%</td><td style='text-align:right'>200.00M USDC</td></tr>
 </tbody>
 </table>
 
 <h2>Suggested curator actions</h2>
 <ul>
-<li>All counterfactual metrics within safe bands at current parameters. No immediate action required.</li>
+<li><b>UtilizationInversion ≥ 50%</b> - raise IRM upper rate or reallocate via the MetaMorpho <code>reallocate()</code> flow.</li>
 </ul>
 
 <footer>
@@ -106,9 +106,9 @@ counterfactual risk monitoring for Morpho MetaMorpho vaults
 </footer>
 
 <script>
-const cascade = {"labels": ["-2%", "-5%", "-10%", "-15%", "-20%", "-25%", "-30%", "-40%", "-50%"], "values": [0.0, 1.72, 1.78, 2.73, 5.11, 9.13, 17.81, 62.89, 94.43]};
-const oracle  = {"labels": ["-2%", "-5%", "-8%", "-10%", "-15%", "-20%", "-25%"], "values": [0.0, 0.0, 0.0, 1.72, 1.75, 2.84, 2.88]};
-const ltv     = {"labels": ["0.00-0.20", "0.20-0.40", "0.40-0.60", "0.60-0.70", "0.70-0.80", "0.80-0.85", "0.85-0.90", "0.90-0.95", "0.95-1.00", "1.00-1.10"], "values": [24, 171, 598, 181, 19, 4, 3, 0, 0, 0]};
+const cascade = {"labels": ["-2%", "-5%", "-10%", "-15%", "-20%", "-25%", "-30%", "-40%", "-50%"], "values": [0.0, 1.75, 1.81, 2.78, 4.07, 9.08, 15.96, 47.97, 94.23]};
+const oracle  = {"labels": ["-2%", "-5%", "-8%", "-10%", "-15%", "-20%", "-25%"], "values": [0.0, 0.0, 0.0, 1.75, 1.81, 2.9, 3.75]};
+const ltv     = {"labels": ["0.00-0.20", "0.20-0.40", "0.40-0.60", "0.60-0.70", "0.70-0.80", "0.80-0.85", "0.85-0.90", "0.90-0.95", "0.95-1.00", "1.00-1.10"], "values": [25, 190, 615, 157, 5, 5, 3, 0, 0, 0]};
 const gas     = {"labels": ["10 gwei", "20 gwei", "30 gwei", "50 gwei", "80 gwei", "120 gwei", "200 gwei", "400 gwei"], "values": [0.0, 0.0, 0.0, 0.0, 0.01, 0.05, 0.12, 0.34]};
 
 const common = {
